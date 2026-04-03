@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>علم العراق - مثال CSS</title>
+  <style>
+    :root{
+      --red: #CE1126;
+      --white: #ffffff;
+      --black: #000000;
+      --green: #007A3D;
+      --ratio-width: 90vw;
+      --ratio-height: calc(var(--ratio-width) * 2 / 3); /* نسبة 3:2 (عرض:ارتفاع) */
+    }
+
+    body{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      min-height:100vh;
+      margin:0;
+      background:linear-gradient(#eef2f5,#dfe6ec);
+      font-family: "Segoe UI", Tahoma, Arial, "Noto Kufi Arabic", sans-serif;
+      direction: rtl;
+    }
+
+    /* علم بعرض نسبي */
+    .flag {
+      width: min(600px, var(--ratio-width));
+      height: min(400px, var(--ratio-height));
+      border:1px solid rgba(0,0,0,0.12);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      border-radius:6px;
+      transform-origin:center;
+      /* تأثير تموج بسيط */
+      animation: wave 4s ease-in-out infinite;
+    }
+
+    .stripe{
+      flex:1;
+      width:100%;
+    }
+    .red{ background: var(--red); }
+    .white{ background: var(--white); display:flex; align-items:center; justify-content:center; position:relative; }
+    .black{ background: var(--black); }
+
+    /* عبارة الله أكبر باللون الأخضر في الشريط الأبيض */
+    .takbir{
+      position: absolute;
+      font-weight:700;
+      color: var(--green);
+      font-size: clamp(18px, 4.5vw, 48px);
+      letter-spacing: 2px;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.6);
+      transform: translateY(-4%); /* ضبط بسيط */
+    }
+
+    /* بعض التحسينات على الهواتف */
+    @media (max-width:420px){
+      .flag{ border-radius:4px; box-shadow: 0 6px 14px rgba(0,0,0,0.12); }
+    }
+
+    /* تحريك بسيط للعلم (تموج) */
+    @keyframes wave{
+      0% { transform: rotate(-1deg); }
+      50% { transform: rotate(1deg); }
+      100% { transform: rotate(-1deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="flag" role="img" aria-label="علم جمهورية العراق">
+    <div class="stripe red"></div>
+    <div class="stripe white">
+      <div class="takbir">الله أكبر</div>
+    </div>
+    <div class="stripe black"></div>
+  </div>
+</body>
+</html>

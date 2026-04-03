@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Queen Yusur | 2026</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri&family=Montserrat:wght@200;400&family=Playfair+Display:italic,wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --gold: #d4af37;
+            --pearl: #fdfcf0;
+            --rose: #ff8fa3;
+            --bg: #05070a;
+        }
+
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: var(--bg);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            cursor: pointer;
+        }
+
+        /* حاوية الكرت الفخم */
+        #card-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            perspective: 2000px;
+            backdrop-filter: blur(0px);
+            transition: backdrop-filter 1.5s ease;
+        }
+
+        .luxury-card {
+            width: 85%;
+            max-width: 480px;
+            background: linear-gradient(135deg, var(--pearl) 0%, #ffffff 100%);
+            padding: 40px;
+            border-radius: 20px;
+            position: relative;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.8);
+            transform: scale(0.7) rotateX(20deg);
+            opacity: 0;
+            transition: all 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+            border: 2px solid var(--gold);
+            text-align: center;
+        }
+
+        .card-inner-border {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            right: 12px;
+            bottom: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 15px;
+            pointer-events: none;
+        }
+
+        .luxury-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .luxury-card p {
+            font-family: 'Amiri', serif;
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: #2c3e50;
+            direction: rtl;
+            margin: 0;
+        }
+
+        /* قلوب تضيء حول الاسم */
+        .glowing-heart {
+            position: absolute;
+            color: var(--rose);
+            filter: drop-shadow(0 0 10px var(--rose));
+            animation: heartBeat 2s infinite ease-in-out;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        @keyframes heartBeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.6;
+            }
+
+            50% {
+                transform: scale(1.3);
+                opacity: 1;
+            }
+        }
+
+        .petal {
+            position: fixed;
+            background: var(--rose);
+            border-radius: 150% 0 150% 0;
+            opacity: 0.4;
+            z-index: 1001;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        .hint-text {
+            position: absolute;
+            bottom: 40px;
+            width: 100%;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.3);
+            letter-spacing: 4px;
+            font-size: 0.7rem;
+            z-index: 10;
+        }
+
+        /* Classes تفعيل الأنيميشن */
+        .card-active {
+            opacity: 1 !important;
+            transform: scale(1) rotateX(0deg) !important;
+        }
+
+        .bg-blur-active {
+            backdrop-filter: blur(15px) !important;
+        }
+
+        .signature {
+            margin-top: 25px;
+            font-family: 'Playfair Display';
+            color: var(--gold);
+            font-size: 1.2rem;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="canvas"></canvas>
+    <div class="hint-text">TOUCH THE STARS TO REVEAL</div>
+
+    <div id="card-wrapper">
+        <div class="luxury-card" id="mainCard">
+            <div class="card-inner-border"></div>
+            <i class="fa-solid fa-crown" style="color: var(--gold); font-size: 2.5rem; margin-bottom: 10px;"></i>
+
+            <h2>Queen Yusur</h2>
+
+            <p>
+                الملكة يُسر… 👑 <br><br>
+                ليست كل الأسماء تُقال، بعضها يُحس كأن له حضور مختلف. وأنتِ من هذه الأسماء التي لا تمر مرورًا عاديًا.
+                <br><br>
+                فيكِ شيء لا يُشبه أحد، شيء يجعل وجودك يُلاحظ… حتى في الصمت. <br><br>
+                كل عام وأنتِ كما أنتِ، مختلفة، وقريبة، ولا تُشبهين إلا نفسك 🤍
+            </p>
+
+            <div class="signature">— Yuyu</div>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let hearts = [];
+
+        function init() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            setupParticles();
+            setupGlowingHearts();
+        }
+
+        function setupParticles() {
+            particles = [];
+            ctx.fillStyle = 'white';
+            const size = Math.min(canvas.width * 0.15, 160);
+            ctx.font = `bold ${size}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('YUSUR', canvas.width / 2, canvas.height / 2);
+
+            const data = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let y = 0; y < data.height; y += 6) {
+                for (let x = 0; x < data.width; x += 6) {
+                    if (data.data[(y * 4 * data.width) + (x * 4) + 3] > 128) {
+                        particles.push(new Particle(x, y));
+                    }
+                }
+            }
+        }
+
+        // إضافة قلوب مضيئة حول الاسم
+        function setupGlowingHearts() {
+            const positions = [
+                { top: '40%', left: '20%' }, { top: '35%', left: '75%' },
+                { top: '55%', left: '15%' }, { top: '60%', left: '80%' }
+            ];
+            positions.forEach(pos => {
+                const h = document.createElement('i');
+                h.className = 'fa-solid fa-heart glowing-heart';
+                h.style.top = pos.top;
+                h.style.left = pos.left;
+                h.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                h.style.animationDelay = Math.random() * 2 + 's';
+                document.body.appendChild(h);
+                hearts.push(h);
+            });
+        }
+
+        class Particle {
+            constructor(x, y) {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.destX = x;
+                this.destY = y;
+                this.size = Math.random() * 2 + 1;
+                this.density = (Math.random() * 25) + 15;
+            }
+            draw() {
+                ctx.fillStyle = 'white';
+                ctx.shadowBlur = 8;
+                ctx.shadowColor = 'white';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            update() {
+                this.x += (this.destX - this.x) / this.density;
+                this.y += (this.destY - this.y) / this.density;
+            }
+        }
+
+        function createPetal() {
+            const p = document.createElement('div');
+            p.className = 'petal';
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.top = '-10px';
+            const s = Math.random() * 10 + 10 + 'px';
+            p.style.width = s; p.style.height = s;
+            p.style.animationDuration = Math.random() * 2 + 3 + 's';
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 5000);
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animate);
+        }
+
+        canvas.addEventListener('click', () => {
+            // تشتيت القلوب والنجوم
+            hearts.forEach(h => h.style.display = 'none');
+            particles.forEach(p => { p.destY = -200; p.density = 40; });
+
+            const wrap = document.getElementById('card-wrapper');
+            const card = document.getElementById('mainCard');
+            wrap.style.display = 'flex';
+            setTimeout(() => {
+                wrap.classList.add('bg-blur-active');
+                card.classList.add('card-active');
+                setInterval(createPetal, 300);
+            }, 100);
+        });
+
+        window.onload = () => { init(); animate(); };
+        window.onresize = init;
+    </script>
+</body>
+
+</html>
